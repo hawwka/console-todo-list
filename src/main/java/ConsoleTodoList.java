@@ -7,49 +7,51 @@ public class ConsoleTodoList {
     private int size = 0;
     private boolean running = false;
 
-    public void Run() {
+    public void run() {
+        var scanner = new Scanner(System.in);
         running = true;
         while (running) {
-            ShowMainMenu();
-            ProcessUserInput();
+            showMainMenu();
+            processUserInput(scanner);
         }
+        scanner.close();
     }
 
     private int readInt(Scanner scanner) {
-        while (!scanner.hasNextInt()) {
-            System.out.println("Введите целое число!");
-            scanner.nextLine();    
+        while (true) {
+            String input = scanner.nextLine().strip();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Введите целое число!");
+            }
         }
-        scanner.close();
-        return scanner.nextInt(); 
     }
 
-    private void ProcessUserInput() {
-        Scanner scanner = new Scanner(System.in);
-
+    private void processUserInput(Scanner scanner) {        
         var answer = readInt(scanner);
         
         switch (answer) {
             case 0:
-                ExitApplication();
+                exitApplication();
                 break;
             case 1:
-                CreateTask();
+                createTask(scanner);
                 break;
             case 2:
-                ShowTasks();
+                showTasks();
                 break;
             case 3:
-                ShowRemovingTaskMenu();
+                showRemovingTaskMenu(scanner);
                 break;
             case 4:
-                CompleteTask();
+                completeTask(scanner);
             default:
                 break;
         }
     }
     
-    private void ShowMainMenu() {
+    private void showMainMenu() {
         System.out.println(">>> Меню:");
         System.out.println("1. Создать задачу");
         System.out.println("2. Показать все задачи");
@@ -60,22 +62,29 @@ public class ConsoleTodoList {
         System.out.println("Выеберите пункт меню:");
     }
     
-    private void CreateTask() {
+    private void createTask(Scanner scanner) {
         if (size >= MAX_TASKS) {
             System.out.println("Достигнут лимит задач. Удалите одну задачу перед тем как добавлять новую.");
             return;
         }
-        System.out.println("Введите описание задачи:");
+        String answer = "";
+        do {
+            System.out.println("Введите описание задачи:");
+            answer = scanner.nextLine().strip();
+            if (answer.isBlank()) {
+                System.out.println("Название не может быть пустым!");
+            }
+
+        } while (answer.isBlank());
         
-        var scanner = new Scanner(System.in);
-        String answer = scanner.nextLine();    
         System.out.println("Задача добавлена!");
 
         tasks[size] = new Task(answer);
         size++;
     }
 
-    private boolean ShowTasks() {        
+    private boolean showTasks() {    
+        System.out.println();
         if (size == 0) {
             System.out.println("Список задач пока что пуст.");
             System.out.println();
@@ -84,38 +93,52 @@ public class ConsoleTodoList {
         for (int i = 0; i < size; i++) {
             var checkbox = tasks[i].isComplete() ? "[x]" : "[ ]";
             var name = tasks[i].getName();
-            System.out.println((i + 1) + ". " + checkbox + name);
+            System.out.println((i + 1) + ". " + checkbox + " " + name);
         }
         System.out.println();
         return true;
     }
 
-    private void ShowRemovingTaskMenu() {
-        if (!ShowTasks())
+    private void showRemovingTaskMenu(Scanner scanner) {
+        if (!showTasks())
             return;
         
         System.out.println("Введите номер задачи которую собираетесь удалить: ");
-        int answer = readInt(new Scanner(System.in));
-        RemoveTask(answer - 1);
-        System.out.println("Задача удалена!");
+        int answer = readInt(scanner);
+        if (removeTask(answer - 1))
+            System.out.println("Задача удалена!");
+        else 
+            System.out.println("Передан некорректный номер задачи!");
     }
 
-    private void RemoveTask(int taskIndex)  {
-        size--;
-        for (int i = taskIndex; i < size; i++) {
+    private boolean removeTask(int taskIndex)  {
+        if (taskIndex < 0 || taskIndex >= size) {
+            return false;
+        }
+        for (int i = taskIndex; i < size - 1; i++) {
             tasks[i] = tasks[i + 1];
         }
+        size--;
         tasks[size] = null;
+        return true;
     }
     
-    private void CompleteTask() {
-        ShowTasks();
+    private boolean completeTask(Scanner scanner) {
+        if (!showTasks())
+            return false;
         System.out.println("Введите номер выполненной задачи:");
-        int answer = readInt(new Scanner(System.in));
+        int answer = readInt(scanner);
+
+        var index = answer - 1;
+        if (index < 0 || index >= size) {
+            System.out.println("Указан некорректный номер задачи!");
+            return false;
+        }
         tasks[answer - 1].MarkComplete();
+        return true;
     }
     
-    private void ExitApplication() {
+    private void exitApplication() {
         running = false;
     }
 }
