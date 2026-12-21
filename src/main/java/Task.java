@@ -1,7 +1,7 @@
 import java.time.LocalDate;
 
 public class Task {
-        private Long Id;
+        private long id;
         private String name;
         private boolean status = false;
         private String descripiton;
@@ -15,11 +15,11 @@ public class Task {
         }
         
         public Long getId() {
-            return Id;
+            return id;
         }
 
         public void setId(Long Id) {
-            this.Id = Id;
+            this.id = Id;
         }
 
         public String getName() {
