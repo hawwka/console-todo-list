@@ -91,7 +91,7 @@ public class ConsoleTodoList {
             return false;
         } 
         for (int i = 0; i < size; i++) {
-            var checkbox = tasks[i].isComplete() ? "[x]" : "[ ]";
+            var checkbox = tasks[i].getStatus() ? "[x]" : "[ ]";
             var name = tasks[i].getName();
             System.out.println((i + 1) + ". " + checkbox + " " + name);
         }
@@ -134,7 +134,7 @@ public class ConsoleTodoList {
             System.out.println("Указан некорректный номер задачи!");
             return false;
         }
-        tasks[answer - 1].MarkComplete();
+        tasks[answer - 1].setStatus(true);
         return true;
     }
     
