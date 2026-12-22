@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.Optional;
 
 public class TaskHandler {
+    public List<Task> getTasks() {
+        return List.copyOf(tasks);
+    }
+
     private final List<Task> tasks = new ArrayList<>();
 
     public boolean addTask(Task task) {
@@ -25,6 +29,10 @@ public class TaskHandler {
             return true;
         }
         return false;
+    }
+
+    public Task getTaskByIndex(int index) {
+        return tasks.get(index);
     }
 
     public List<Task> getTasksByPriority(int priorityFrom, int priorityTo) {

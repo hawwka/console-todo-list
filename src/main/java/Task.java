@@ -1,6 +1,7 @@
 import java.time.LocalDate;
 
 public class Task {
+        private static long counter;
         private long id;
         private String name;
         private boolean status = false;
@@ -11,6 +12,7 @@ public class Task {
 
 
         public Task(String name) {
+            id = ++counter;
             this.name = name;
         }
         
