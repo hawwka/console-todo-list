@@ -14,12 +14,12 @@ public class Task {
             this.name = name;
         }
         
-        public Long getId() {
+        public long getId() {
             return id;
         }
 
-        public void setId(Long Id) {
-            this.id = Id;
+        public void setId(long id) {
+            this.id = id;
         }
 
         public String getName() {
@@ -35,7 +35,7 @@ public class Task {
         }
         
         public void setStatus(boolean status) {
-            status = true;
+            this.status = status;
         }
 
         public String getDescription() {
