@@ -1,8 +1,8 @@
 import java.util.List;
 
-public final class Utils {
+public final class PrintUtils {
     
-    private Utils() {
+    private PrintUtils() {
         throw new UnsupportedOperationException();
     }
 
