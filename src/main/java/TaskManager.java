@@ -11,8 +11,8 @@ public class TaskManager {
         isRunning = true;
 
         while (isRunning) {
-            Utils.printMenu();
-            var answer = readInt(scanner);
+            PrintUtils.printMenu();
+            var answer = ScannerUtils.readInt(scanner);
             executeCommand(answer, scanner);
         }
         scanner.close();
@@ -24,16 +24,19 @@ public class TaskManager {
                 createTask(scanner);
                 break;
             case 2:
-                if (hasTasks())
-                    Utils.printAllTasks(taskHandler.getTasks());
+                if (hasTasks()) {
+                    PrintUtils.printAllTasks(taskHandler.getTasks());
+                }
                 break;
             case 3:
-                if (hasTasks())
+                if (hasTasks()) {
                     deleteTask(scanner);
+                }
                 break;
             case 4:
-                if (hasTasks())
+                if (hasTasks()) {
                     completeTask(scanner);
+                }
                 break;
             case 0:
                 isRunning = false;
@@ -72,8 +75,8 @@ public class TaskManager {
         var tasks = taskHandler.getTasks();
 
         while (true) {
-            Utils.printAllTasks(tasks);
-            var answer = readInt(scanner);
+            PrintUtils.printAllTasks(tasks);
+            var answer = ScannerUtils.readInt(scanner);
             if (answer >= 1 && answer <= tasks.size())
                 return answer;
             System.out.println("Выбран некорректный номер задачи!");
@@ -94,17 +97,6 @@ public class TaskManager {
 
         if (taskHandler.addTask(new Task(answer))) {
             System.out.println("Задача: " + answer + " создана успешно!");
-        }
-    }
-
-    private int readInt(Scanner scanner) {
-        while (true) {
-            String input = scanner.nextLine().strip();
-            try {
-                return Integer.parseInt(input);
-            } catch (NumberFormatException e) {
-                System.out.println("Введите целое число!");
-            }
         }
     }
 }
