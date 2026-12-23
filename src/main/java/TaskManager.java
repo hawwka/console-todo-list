@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class TaskManager {
-    private final TaskHandler taskHandler = new TaskHandler();
+    private final TaskHandler taskHandler = new TaskHandlerImpl();
 
     private boolean isRunning = false;
 
